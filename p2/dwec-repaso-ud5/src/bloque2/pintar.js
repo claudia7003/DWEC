@@ -31,7 +31,10 @@ export function crearBoton(accion, icono, texto) {
 // 🪜 ESCALERA ──────────────────────────────────────────────────────────────────
 // 🪜 1 · Un párrafo con esa clase y ese texto: crearDato("bici", "Orbea") → <p class="bici">Orbea</p>
 export function crearDato(clase, texto) {
-  throw new Error("Sin hacer");
+  const p = document.createElement("p");
+  p.className = clase;
+  p.textContent = texto;
+  return p;
 }
 
 // ✍️ TU TURNO ─────────────────────────────────────────────────────────────────
@@ -45,7 +48,24 @@ export function crearDato(clase, texto) {
 //            «lista»     → ninguno
 //        ¡Ojo! El cliente y la bici los escribe la gente en un formulario: nada de innerHTML con ellos.
 export function crearTarjeta(reparacion) {
-  throw new Error("Sin hacer");
+  const li = document.createElement("li");
+  li.classList.add("reparacion", `estado-${reparacion.estado}`);
+  if (reparacion.tipo === "urgente") li.classList.add("urgente");
+  li.dataset.id = reparacion.id;
+  li.dataset.estado = reparacion.estado;
+  const cliente = document.createElement("h3");
+  cliente.className = "cliente";
+  cliente.textContent = reparacion.cliente;
+  li.append(
+    cliente,
+    crearDato("bici", reparacion.bici),
+    crearDato("tipo", reparacion.tipo),
+    crearDato("total", `${reparacion.total.toFixed(2)} €`),
+    crearDato("estado", reparacion.estado)
+  );
+  if (reparacion.estado === "pendiente") li.append(crearBoton("empezar", "🔧", "Empezar"));
+  if (reparacion.estado === "en-taller") li.append(crearBoton("terminar", "✅", "Terminar"));
+  return li;
 }
 
 // ✍️ 2 · Pinta la lista desde el modelo. Cada vez que se llama, la lista queda SOLO con estas tarjetas
@@ -55,5 +75,18 @@ export function crearTarjeta(reparacion) {
 //        No cambies el array que te pasan (puede ser el del taller). Si está vacío, la lista tiene un
 //        único <li class="vacio">No hay reparaciones</li>.
 export function pintarLista(lista, reparaciones) {
-  throw new Error("Sin hacer");
+  if(reparaciones.length === 0){
+    const vacio = documentcreateElement("li");
+    vacio.className = "vacio";
+    vacio.textContent = "No hay reparaciones";
+    lista.replaceChildren(vacio);
+    return;
+  }
+  const urgentesPrimero = (r) => (r.tipo === "urgente" ? 0 : 1);
+  const ordenadas = [...reparaciones].sort(
+    (a, b) => urgentesPrimero(a) - urgentesPrimero(b) || a.id - b.id
+  );
+  const fragmento = document.createDocumentFragment();
+  for (const r of ordenadas) fragmento.append(crearTarjeta(r));
+  lista.replaceChildren(fragmento);
 }
