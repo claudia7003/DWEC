@@ -1,0 +1,20 @@
+# compose.yaml · el entorno del viaje de la Compañía: Node, Vite y React viven aquí dentro.
+# En tu ordenador no se instala nada.
+#
+#   docker compose run --rm web npm install   ← la primera vez (con internet)
+#   docker compose up                          ← la página en http://localhost:5173
+#   docker compose run --rm web npm run lint   ← ESLint · «npm run formato» deja el código formateado
+services:
+  web:
+    image: node:22-alpine     # imagen oficial de Node.js 22
+    init: true                # para que Ctrl+C pare al momento
+    working_dir: /app
+    entrypoint: ["node", "docker/como-tu.mjs"]   # cada orden se ejecuta con TU usuario (el dueño de esta carpeta)
+    environment:
+      - TZ=Europe/Madrid
+      - npm_config_update_notifier=false
+    volumes:
+      - .:/app                # tu carpeta viaje-compania, dentro del contenedor
+    ports:
+      - "5173:5173"           # http://localhost:5173 → la página
+    command: ["npm", "run", "dev"]

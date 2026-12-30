@@ -1,0 +1,500 @@
+/* La Compañía de Molinoverde · el aspecto del juego: pergamino, cuero y tinta. Viene hecho: no hace falta tocarlo.
+   Cada clase dice en qué apartado se usa. */
+:root {
+  --pergamino: #f3e3c3;
+  --papel: #fdf6e6;
+  --tinta: #2b1d12;
+  --cuero: #3d2516;
+  --oro: #d9a93f;
+  --vino: #7d1f1f;
+  --borde: #a8834e;
+  --musgo: #4f6b3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--tinta);
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 20% 10%, #fbf1da 0, transparent 45%),
+    radial-gradient(circle at 80% 90%, #e9d3a6 0, transparent 50%),
+    var(--pergamino);
+}
+
+/* B3 · El modo noche: la clase «noche» en <body> */
+body.noche {
+  --pergamino: #2a2219;
+  --papel: #3a2f23;
+  --tinta: #f1e6cf;
+  --borde: #7d6340;
+  --vino: #f0b3a3;
+  background: #221b14;
+}
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+/* La cabecera del juego */
+header.juego {
+  margin: 0 -1rem 1.5rem;
+  padding: 1rem 1rem 0.7rem;
+  text-align: center;
+  color: var(--oro);
+  background: linear-gradient(#4a2c1a, var(--cuero));
+  border-bottom: 4px double var(--oro);
+  border-radius: 0 0 0.8rem 0.8rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+}
+
+header.juego h1 {
+  margin: 0;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+
+header.juego p {
+  margin: 0 0 0.5rem;
+  color: #e8d3a3;
+  font-style: italic;
+}
+
+/* B2 · El menú (lo pinta el Layout) */
+nav.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+nav.menu a {
+  padding: 0.3rem 0.8rem;
+  color: #f3e3c3;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+}
+
+nav.menu a:hover {
+  border-color: var(--oro);
+}
+
+nav.menu a.active {
+  color: var(--cuero);
+  background: var(--oro);
+}
+
+/* El Pergamino: cada sección de la página */
+h2 {
+  color: var(--vino);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--borde);
+  padding-bottom: 0.2rem;
+}
+
+h2::before {
+  content: "❖ ";
+  color: var(--oro);
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+/* A2 · El recuento (y la armería del A★, la partida del B4 y el Concilio del B5) */
+.recuento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.recuento strong {
+  color: var(--vino);
+}
+
+/* A1 · Las tarjetas */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 1rem;
+  background: var(--papel);
+  border: 3px double var(--borde);
+  border-radius: 0.4rem;
+  box-shadow: 0 3px 8px rgb(61 37 22 / 0.25);
+}
+
+.tarjeta.portador {
+  border-color: var(--oro);
+  box-shadow:
+    0 0 0 3px rgb(217 169 63 / 0.45),
+    0 3px 8px rgb(61 37 22 / 0.25);
+}
+
+.tarjeta.agotado {
+  opacity: 0.62;
+  filter: grayscale(0.6);
+}
+
+.tarjeta h3 {
+  margin: 0;
+  color: var(--vino);
+  font-size: 1.2rem;
+}
+
+.tarjeta p {
+  margin: 0;
+}
+
+.raza {
+  font-style: italic;
+}
+
+.vigor {
+  display: flex;
+  gap: 2px;
+}
+
+.vigor i {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: #e5d3ae;
+}
+
+.vigor i.lleno {
+  background: var(--musgo);
+}
+
+.etiqueta {
+  justify-self: start;
+  padding: 0.05rem 0.6rem;
+  border-radius: 1rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.etiqueta.anillo {
+  color: var(--cuero);
+  background: var(--oro);
+}
+
+.etiqueta.agotado {
+  color: #fff;
+  background: #6b5b4a;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+
+/* A7 · El contador de pintadas */
+.pintadas {
+  position: absolute;
+  bottom: 0.4rem;
+  right: 0.6rem;
+  font:
+    11px system-ui,
+    sans-serif;
+  color: #8a7350;
+}
+
+/* Botones: lacre rojo. Con la clase «secundario», solo el borde */
+button {
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  color: var(--papel);
+  background: var(--vino);
+  border: 1px solid #4d1010;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+button.secundario {
+  color: var(--vino);
+  background: transparent;
+  border-color: var(--borde);
+}
+
+button:disabled {
+  color: #6b5b4a;
+  background: #cbbba0;
+  border-color: #a8987d;
+  cursor: not-allowed;
+}
+
+/* Los formularios (A3, A4, A5, A★ y B5) */
+form {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 34rem;
+  padding: 1rem 1.2rem;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.campo label {
+  font-weight: bold;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  color: #2b1d12;
+  background: #fffdf7;
+  border: 1px solid var(--borde);
+  border-radius: 0.3rem;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid #7d1f1f;
+  background: #fff3f0;
+}
+
+.error {
+  margin: 0;
+  color: var(--vino);
+  font-size: 0.9rem;
+}
+
+.correcto {
+  color: var(--musgo);
+  font-weight: bold;
+}
+
+/* A4 · El diario (y los encargos del A★) */
+.entradas {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.entradas li {
+  padding: 0.5rem 0.8rem;
+  background: var(--papel);
+  border-left: 4px solid var(--oro);
+  border-radius: 0.3rem;
+}
+
+/* A6 · La ficha en un <dialog> */
+dialog {
+  max-width: 30rem;
+  padding: 1rem 1.3rem;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 3px double var(--oro);
+  border-radius: 0.6rem;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+}
+
+dialog::backdrop {
+  background: rgb(30 18 8 / 0.55);
+}
+
+/* Los botones de una ventana que se cierra sola (<form method="dialog">, A★): en fila y sin el marco de formulario */
+dialog form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0;
+}
+
+/* B1 · El mapa */
+.camino {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.etapa {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+  padding: 0.6rem 0.3rem;
+  text-align: center;
+  background: var(--papel);
+  border: 2px solid var(--borde);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.etapa.hecha {
+  opacity: 0.55;
+}
+
+.etapa.aqui {
+  border-color: #7d1f1f;
+  box-shadow: 0 0 0 3px rgb(125 31 31 / 0.25);
+}
+
+.cargando {
+  padding: 2rem;
+  text-align: center;
+  font-style: italic;
+  background: var(--papel);
+  border: 1px dashed var(--borde);
+  border-radius: 0.5rem;
+}
+
+.fallo {
+  padding: 1rem;
+  color: #fff;
+  background: #7d1f1f;
+  border-radius: 0.5rem;
+}
+
+.aviso {
+  padding: 0.6rem 1rem;
+  color: var(--cuero);
+  background: #f6d98b;
+  border-radius: 0.4rem;
+}
+
+/* A★ · La armería: el estante y el morral */
+.estante {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.estante li {
+  position: relative; /* el pincel (.pintadas) se coloca en la esquina de la ficha */
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+  padding: 0.8rem 0.8rem 1.4rem;
+  text-align: center;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.estante small {
+  font-style: italic;
+}
+
+.morral {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.morral li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.15rem 0.3rem 0.15rem 0.7rem;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+}
+
+.morral button {
+  padding: 0 0.45rem;
+}
+
+/* B★ · El bestiario */
+.bestias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bestias a {
+  display: grid;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.8rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  background: var(--papel);
+  border: 3px double var(--borde);
+  border-radius: 0.4rem;
+}
+
+.bestias a:hover {
+  border-color: var(--oro);
+}
+
+.bestias b {
+  color: var(--vino);
+}
+
+a {
+  color: var(--vino);
+}
+
+/* El pie (lo pinta el Layout) */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding: 0.7rem 1rem;
+  color: #e8d3a3;
+  background: var(--cuero);
+  border-radius: 0.5rem;
+}
